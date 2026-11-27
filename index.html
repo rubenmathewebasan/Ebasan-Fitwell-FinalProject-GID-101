@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6f1">
+<title>fitwell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- icon + logo sprite (shapes copied from the Figma file) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 132 132"><rect width="132" height="132" rx="38" fill="#14735A"/><path d="M34 70 L55 91 L92 44" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="35" r="9" fill="#FF6B4A"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- reusable pieces -->
+<template id="t-sbar"><div class="sbar"><span class="time">9:41</span><span class="sicons"><svg viewBox="0 0 17 11" width="17" height="11"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z" fill="currentColor"/></svg><svg viewBox="0 0 16 11" width="16" height="11"><path d="M8 10.2 5.7 7.9a3.3 3.3 0 0 1 4.6 0L8 10.2zM3.3 5.5a6.6 6.6 0 0 1 9.4 0M1 3.2a9.8 9.8 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 25 12" width="24" height="12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" opacity=".5" stroke-linecap="round"/></svg></span></div></template>
+
+<main class="device" id="device">
+
+  <!-- Loading -->
+  <section class="screen active" id="s-loading" aria-label="Loading">
+    <div class="sbar-slot"></div>
+    <svg class="ld-logo" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <p class="wordmark ld-word">fit<b>well</b></p>
+    <p class="ld-tag">Your Wellness Journey Starts Here</p>
+    <div class="ld-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i id="loadFill"></i></div>
+    <p class="ld-text">Loading…</p>
+    <i class="gesture"></i>
+  </section>
+
+  <!-- Welcome -->
+  <section class="screen welcome" id="s-welcome" aria-label="Welcome">
+    <div class="sbar-slot"></div>
+    <div class="brand">
+      <svg class="logo120" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <div class="copy">
+        <p class="wordmark wm60">fit<b>well</b></p>
+        <h1 class="tagline">Your Wellness Journey Starts Here</h1>
+        <p class="support">Join millions achieving fitness goals</p>
+      </div>
+    </div>
+    <div class="w-actions">
+      <button class="btn-primary" data-go="signup">Get started</button>
+      <button class="login-link" data-go="login">Already have account? Login here</button>
+    </div>
+    <i class="home-ind"></i>
+  </section>
+
+  <!-- Log in -->
+  <section class="screen auth" id="s-login" aria-label="Log in">
+    <div class="sbar-slot"></div>
+    <button class="a-back" data-go="welcome" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <svg class="a-logo l64" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <h1 class="a-title">Welcome back</h1>
+    <p class="a-sub">Log in to continue your wellness journey</p>
+    <form id="loginForm" novalidate>
+      <label class="a-field"><span>Email</span><input id="loginEmail" type="email" autocomplete="email" placeholder="albhend@email.com" required></label>
+      <label class="a-field"><span>Password</span><div class="pw"><input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••••" required><button type="button" class="toggle" data-toggle="loginPass">Show</button></div></label>
+      <button type="button" class="a-forgot" id="forgotBtn">Forgot password?</button>
+      <p class="form-error" id="loginError" role="alert" hidden></p>
+      <button class="a-btn" type="submit" id="loginBtn">Log In</button>
+    </form>
+    <div class="a-or"><span>or continue with</span></div>
+    <div class="a-social"><button data-oauth="google">Google</button><button data-oauth="apple">Apple</button></div>
+    <p class="a-swap">Don’t have an account? <button data-go="signup">Sign up</button></p>
+    <i class="home-ind"></i>
+  </section>
+
+  <!-- Sign up -->
+  <section class="screen auth" id="s-signup" aria-label="Sign up">
+    <div class="sbar-slot"></div>
+    <button class="a-back" data-go="welcome" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <svg class="a-logo l52" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <h1 class="a-title t28">Create your account</h1>
+    <p class="a-sub">Start your fitness journey with fitwell</p>
+    <form id="signupForm" novalidate>
+      <label class="a-field"><span>Full name</span><input id="suName" type="text" autocomplete="name" placeholder="Albhend Bacalso" required></label>
+      <label class="a-field"><span>Email</span><input id="suEmail" type="email" autocomplete="email" placeholder="albhend@email.com" required></label>
+      <label class="a-field"><span>Password</span><div class="pw"><input id="suPass" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="toggle" data-toggle="suPass">Show</button></div></label>
+      <label class="a-check"><input type="checkbox" id="suTerms"><i><svg><use href="#i-check"/></svg></i><span>I agree to the Terms &amp; Privacy Policy</span></label>
+      <p class="form-error" id="signupError" role="alert" hidden></p>
+      <button class="a-btn" type="submit" id="signupBtn">Sign Up</button>
+    </form>
+    <p class="a-swap sw2">Already have an account? <button data-go="login">Log in</button></p>
+    <i class="home-ind"></i>
+  </section>
+
+  <!-- Fitness level (onboarding) -->
+  <section class="screen onboarding" id="s-fitness" aria-label="Fitness level">
+    <i class="glow"></i>
+    <div class="sbar-slot"></div>
+    <div class="ob-nav"><button class="circle40" data-go="welcome" aria-label="Back"><svg><use href="#i-back"/></svg></button><span class="ob-brand">FitWell</span><span class="circle40 ghost"></span></div>
+    <div class="assess" id="fitAssess"></div>
+    <div class="ob-actions"><button class="btn-primary" id="levelContinue">Continue</button><p class="ob-note">You can change this anytime.</p></div>
+    <i class="home-ind"></i>
+  </section>
+
+  <!-- Home -->
+  <section class="screen tabs" id="s-home" aria-label="Home">
+    <header class="hdr"><div class="sbar-slot sm"></div>
+      <div class="greet"><h1 id="hiName">Hi! 👋</h1><div class="gact"><button class="c36" id="bellBtn" aria-label="Notifications">🔔</button><button class="c36 pf" data-go="profile" id="hiAvatar" aria-label="Profile">A</button></div></div></header>
+    <div class="assess pad-a" id="homeAssess"></div>
+    <div class="content" id="homeContent"></div>
+  </section>
+
+  <!-- Workouts -->
+  <section class="screen tabs" id="s-workouts" aria-label="Workouts">
+    <header class="hdr"><div class="sbar-slot sm"></div><div class="greet"><h1>Workouts</h1></div></header>
+    <div class="content"><div class="chips" id="chips" role="tablist"></div><div class="wlist" id="workoutList"></div></div>
+  </section>
+
+  <!-- Progress -->
+  <section class="screen tabs" id="s-progress" aria-label="Progress">
+    <header class="hdr dark"><div class="sbar-slot sm light"></div>
+      <div class="trow"><button class="tb" data-go="home" aria-label="Back">←</button><h1>Your Progress</h1><button class="tb gear" data-go="profile" aria-label="Settings">⚙️</button></div></header>
+    <div class="content" id="progContent"></div>
+  </section>
+
+  <!-- Community -->
+  <section class="screen tabs" id="s-community" aria-label="Community">
+    <header class="hdr"><div class="sbar-slot sm"></div><div class="greet"><h1>Community</h1></div></header>
+    <div class="content" id="commContent"></div>
+  </section>
+
+  <!-- Profile -->
+  <section class="screen tabs" id="s-profile" aria-label="Profile">
+    <header class="hdr"><div class="sbar-slot sm"></div><div class="greet"><h1>Profile</h1></div></header>
+    <div class="content" id="profContent"></div>
+  </section>
+
+  <!-- Active workout -->
+  <section class="screen wk" id="s-workout" aria-label="Active workout">
+    <header class="hdr"><div class="sbar-slot sm"></div>
+      <div class="trow2"><div class="left"><button class="arrow" id="wBack" aria-label="Leave workout">←</button><h1 id="wTitle">Workout</h1></div><div class="right"><span>⌄</span><span>⋮</span></div></div></header>
+    <div class="video" id="wVideo">
+      <i class="bg-glow"></i>
+      <div class="vemoji" id="wEmoji">🧘‍♂️</div>
+      <div class="chip ex-name" id="wExName">—</div>
+      <div class="chip ex-time" id="wExTime">00:00</div>
+      <div class="chip tip" id="wTip">—</div>
+      <div class="vctl"><div class="pb"><button id="wRew" aria-label="Back 10 seconds">⏪</button><button id="wVPause" aria-label="Pause">⏸️</button><button id="wFwd" aria-label="Forward 10 seconds">⏩</button></div>
+        <div class="vs"><button id="wMute" aria-label="Sound">🔊</button><span class="mini"><i id="wVol"></i></span><button id="wGear" aria-label="Intensity">⚙️</button></div></div>
+    </div>
+    <div class="exinfo"><h2 id="wExTitle">—</h2><p class="lh13" id="wExLeft">—</p><div class="bar4"><i id="wExBar"></i></div><p class="lh13 nx" id="wNext">—</p></div>
+    <div class="swrap"><div class="wstats">
+      <div><span>Time</span><b id="wClock">00:00 / 00:00</b></div><div><span>Heart rate</span><b id="wHr">-- BPM</b></div><div><span>Calories</span><b class="g" id="wCal">0 kcal</b></div></div></div>
+    <div class="cbar"><div class="main">
+      <button class="c44" id="wPrev" aria-label="Previous exercise">⏮️</button><button class="c56" id="wPause" aria-label="Pause">⏸️</button><button class="c44" id="wSkip" aria-label="Finish workout">⏭️</button></div>
+      <div class="sec"><button id="wAudio">🔊 Audio</button><button id="wMod">✏️ Modify</button><button id="wBreak">☕ Take Break</button><button id="wQuit" class="q">🛑 Quit</button></div></div>
+  </section>
+
+  <!-- Workout complete -->
+  <section class="screen wc" id="s-complete" aria-label="Workout complete">
+    <div class="sbar-slot"></div>
+    <div class="hero"><div class="e56">🎉</div><h1>Workout Complete!</h1><p id="doneTitle"></p></div>
+    <div class="sumcard" id="doneStats"></div>
+    <div class="badgecard" id="doneBadge" hidden></div>
+    <div class="streak" id="doneStreak"></div>
+    <div class="btns"><button class="b-solid" id="doneNext">Next workout</button><button class="b-line" id="logMeal">Log meal</button></div>
+    <div class="links"><button id="shareBtn">Share Achievement</button><button data-go="home">Back to Home</button></div>
+    <i class="gesture"></i>
+  </section>
+
+  <nav class="tabbar" id="tabbar" aria-label="Main">
+    <button data-go="home" data-tab="home"><i>🏠</i><span>Home</span><b></b></button>
+    <button data-go="workouts" data-tab="workouts"><i>🏋️</i><span>Workouts</span><b></b></button>
+    <button data-go="progress" data-tab="progress"><i>📊</i><span>Progress</span><b></b></button>
+    <button data-go="community" data-tab="community"><i>👥</i><span>Community</span><b></b></button>
+    <button data-go="profile" data-tab="profile"><i>👤</i><span>Profile</span><b></b></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" onerror="console.warn('Supabase library not loaded; using demo mode')"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+<script>
+  /* If a file is missing, say so instead of showing an empty phone. */
+  (function () {
+    var missing = [];
+    if (!window.FITWELL_CONFIG) missing.push("config.js");
+    if (!window.FitwellDB) missing.push("db.js");
+    if (!window.FITWELL_APP_LOADED) missing.push("app.js");
+    if (!document.querySelector(".screen.active") && missing.length === 0) { /* app.js starts on its own */ }
+    if (missing.length) {
+      var d = document.createElement("div");
+      d.style.cssText = "position:absolute;inset:0;z-index:99;background:#f3f6f1;padding:72px 24px;font:15px/1.5 Inter,sans-serif;color:#12302a";
+      d.innerHTML = "<h2 style='font-size:20px;margin-bottom:8px'>Files are missing</h2><p>Put these files in the SAME folder as index.html:</p><p style='margin:10px 0;font-weight:700'>index.css, config.js, db.js, app.js</p><p>Not found: <b>" + missing.join(", ") + "</b></p>";
+      document.getElementById("device").appendChild(d);
+    }
+  })();
+</script>
+<noscript><p style="position:fixed;top:20px;left:20px;font:16px sans-serif">fitwell needs JavaScript. Please turn it on.</p></noscript>
+</body>
+</html>
